@@ -1,7 +1,10 @@
 package BasicClass;
 
+import java.awt.*;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class ThoughtGraph {
@@ -74,6 +77,31 @@ public class ThoughtGraph {
                             + edge.getTarget().getContent()
             );
         }
+    }
+    //删除节点
+    public boolean removeNode(ThoughtNode node){
+        if(!nodes.containsKey(node.getId()))
+        {
+            return false;
+        }
+        //创建一个集合
+        List<Long> deleteList = new ArrayList<>();
+        for(ThoughtEdge edge:edges.values()){
+            if(edge.getSource().getId().equals(node.getId())||edge.getTarget().getId().equals(node.getId()))
+            {
+                deleteList.add(edge.getId());
+            }
+        }
+        for(Long edgeId:deleteList)
+        {
+            removeEdge(edgeId);
+        }
+        nodes.remove(node.getId());
+        return true;
+    }
+
+    public boolean removeEdge(Long edgeId) {
+        return edges.remove(edgeId) != null;
     }
 
 }

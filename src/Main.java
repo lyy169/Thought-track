@@ -17,7 +17,10 @@ public class Main {
      ThoughtNode third = neno.AddNode(ThoughtType.IDEA,"什么代码我需要能写,什么代码我需要能看就行,这还取决于我的境界");
      neno.AddEdge(first,second,"对需求进行挖掘");
      neno.AddEdge(second,third,"应该从哪个角度去理解和学习");
+     neno.removeNode(first);
+     first.setContent("如何理解学习中的需求");
      neno.printGraph();
+     System.out.println(first.getContent());
     }
 
 
